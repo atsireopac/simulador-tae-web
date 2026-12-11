@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simulador TAE — Seu salário, sem complicação.</title>
+  <meta
+    name="description"
+    content="Aplicativo Android gratuito, offline e de código aberto para simulação salarial de servidores técnico-administrativos em educação (PCCTAE). Projeto independente baseado no motor de taes.com.br."
+  />
+  <meta name="theme-color" content="#014A58" />
+  <link rel="canonical" href="https://tae.menosquente.com/" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Simulador TAE" />
+  <meta property="og:title" content="Simulador TAE — Seu salário, sem complicação." />
+  <meta
+    property="og:description"
+    content="Simulador salarial Android gratuito, 100% offline e de código aberto para servidores técnico-administrativos em educação (PCCTAE)."
+  />
+  <meta property="og:url" content="https://tae.menosquente.com/" />
+  <meta property="og:image" content="https://tae.menosquente.com/assets/img/icon-512.png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="Ícone oficial do aplicativo Simulador TAE" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Simulador TAE — Seu salário, sem complicação." />
+  <meta
+    name="twitter:description"
+    content="Simulador salarial Android gratuito, 100% offline e de código aberto para servidores técnico-administrativos em educação (PCCTAE)."
+  />
+  <meta name="twitter:image" content="https://tae.menosquente.com/assets/img/icon-512.png" />
+
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Simulador TAE",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Android 8.0+",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      },
+      "description": "Aplicativo Android gratuito, offline e de código aberto para simulação salarial dos servidores técnico-administrativos em educação vinculados ao PCCTAE.",
+      "url": "https://tae.menosquente.com/",
+      "image": "https://tae.menosquente.com/assets/img/icon-512.png",
+      "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+      "author": {
+        "@type": "Person",
+        "name": "Erik Barbosa da Costa"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Simulador TAE — Página inicial">
+        <img
+          class="brand-icon"
+          src="/assets/img/icon-192.png"
+          alt="Ícone do aplicativo Simulador TAE"
+          width="42"
+          height="42"
+        />
+        <span class="brand-text">
+          <span class="brand-name">Simulador TAE</span>
+          <span class="brand-tag">PCCTAE · Aplicativo Android</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        data-menu-toggle
+        aria-controls="site-nav"
+        aria-expanded="false"
+        aria-label="Abrir menu de navegação"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Navegação principal">
+        <a class="nav-link" href="#funcionalidades">Funcionalidades</a>
+        <a class="nav-link" href="#pcctae">PCCTAE</a>
+        <a class="nav-link" href="#transparencia">Créditos</a>
+        <a class="nav-link" href="#suporte">Suporte</a>
+        <a class="nav-link" href="/privacidade">Privacidade</a>
+        <a class="nav-cta" href="#disponibilidade">
+          <span class="nav-cta-dot" aria-hidden="true"></span>
+          <span>Em breve no Android</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-badge">Em breve</span>
+            <span>Lançamento na Google Play · Exclusivo PCCTAE</span>
+          </div>
+
+          <h1 id="hero-heading" class="hero-title">
+            Seu salário,<br />
+            <span class="hero-highlight">
+              sem complicação.
+              <svg class="hero-swoosh" viewBox="0 0 320 18" fill="none" aria-hidden="true" preserveAspectRatio="none">
+                <path d="M4 13.5C88 2.5 224 1.5 314 9.5" stroke="#FEE705" stroke-width="6" stroke-linecap="round" />
+              </svg>
+            </span>
+          </h1>
+
+          <p class="hero-lead">
+            O <strong>Simulador TAE</strong> é um aplicativo Android gratuito, 100% offline e de código aberto para servidores técnico-administrativos em educação simularem remuneração, incentivos, benefícios e descontos do PCCTAE diretamente no celular.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="#disponibilidade">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.609 1.814L13.792 12 3.61 22.186a1.47 1.47 0 0 1-.61-1.186V3c0-.487.243-.922.609-1.186zm11.24 11.241l2.742 2.742-11.227 6.388 8.485-9.13zm3.679-3.679l2.487 1.415c.78.444.78 1.574 0 2.018l-2.487 1.415-2.99-2.924 2.99-2.924zM6.364 1.815l11.227 6.388-2.742 2.742-8.485-9.13z"/>
+              </svg>
+              <span>Em breve na Google Play</span>
+            </a>
+
+            <a
+              class="btn btn-ghost-light"
+              href="https://github.com/atsireopac/simulador-salario-federal"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              <span>Ver código-fonte</span>
+            </a>
+          </div>
+
+          <ul class="hero-facts" aria-label="Destaques do aplicativo">
+            <li>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+              </svg>
+              <span>100% gratuito e sem anúncios</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+              </svg>
+              <span>Funciona sem internet</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+              </svg>
+              <span>Licença AGPL-3.0</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Authentic Android UI Preview (exact Material Design 3 structure & real 04/2026 PCCTAE calculation) -->
+        <div class="hero-visual">
+          <div class="phone-frame" data-app-preview aria-label="Prévia ilustrativa da interface do aplicativo Simulador TAE">
+            <div class="phone-screen">
+              <div class="phone-statusbar" aria-hidden="true">
+                <span>09:41</span>
+                <span class="phone-pill-notch"></span>
+                <span>Offline</span>
+              </div>
+
+              <div class="phone-app-header">
+                <div>
+                  <div class="phone-app-title">Simulador de Salário</div>
+                  <div class="phone-app-sub">Servidores federais · PCCTAE</div>
+                </div>
+                <span class="phone-app-badge">04/2026</span>
+              </div>
+
+              <!-- Preview Panel 1: Simular -->
+              <div class="phone-panel" data-preview-panel="simular">
+                <div class="phone-salary-card">
+                  <div class="phone-salary-label">Salário líquido estimado</div>
+                  <div class="phone-salary-value">R$ 8.410,61</div>
+                  <div class="phone-salary-row">
+                    <div>
+                      <span class="phone-stat-lbl">Bruto</span>
+                      <span class="phone-stat-val">R$ 10.883,35</span>
+                    </div>
+                    <div class="phone-stat-right">
+                      <span class="phone-stat-lbl">Descontos</span>
+                      <span class="phone-stat-val">R$ 2.472,74</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="phone-body">
+                  <div class="phone-acc">
+                    <div class="phone-acc-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+                    </div>
+                    <div class="phone-acc-txt">
+                      <div class="phone-acc-title">Carreira e padrão</div>
+                      <div class="phone-acc-sub">Classe E · Padrão 6 · A partir de 04/2026</div>
+                    </div>
+                  </div>
+
+                  <div class="phone-acc">
+                    <div class="phone-acc-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+                    </div>
+                    <div class="phone-acc-txt">
+                      <div class="phone-acc-title">Qualificação e funções</div>
+                      <div class="phone-acc-sub">Mestrado/RSC-V (52%)</div>
+                    </div>
+                  </div>
+
+                  <div class="phone-acc">
+                    <div class="phone-acc-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8z"/></svg>
+                    </div>
+                    <div class="phone-acc-txt">
+                      <div class="phone-acc-title">Benefícios</div>
+                      <div class="phone-acc-sub">Auxílio-alimentação</div>
+                    </div>
+                  </div>
+
+                  <div class="phone-acc">
+                    <div class="phone-acc-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg>
+                    </div>
+                    <div class="phone-acc-txt">
+                      <div class="phone-acc-title">Previdência e IR</div>
+                      <div class="phone-acc-sub">RPC · 0 dep. IR</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Preview Panel 2: Resumo -->
+              <div class="phone-panel" data-preview-panel="resumo" hidden>
+                <div class="phone-salary-card">
+                  <div class="phone-salary-label">Remuneração líquida</div>
+                  <div class="phone-salary-value">R$ 8.410,61</div>
+                  <div class="phone-bar-track" aria-hidden="true">
+                    <div class="phone-bar-net"></div>
+                    <div class="phone-bar-disc"></div>
+                  </div>
+                  <div class="phone-bar-labels">
+                    <span>77% líquido</span>
+                    <span>23% descontos</span>
+                  </div>
+                </div>
+
+                <div class="phone-body">
+                  <div class="phone-res-card">
+                    <div class="phone-res-head">Rendimentos</div>
+                    <div class="phone-res-row"><span>Vencimento básico</span><strong>R$ 6.375,89</strong></div>
+                    <div class="phone-res-row"><span>Incentivo à qualificação</span><strong>R$ 3.315,46</strong></div>
+                    <div class="phone-res-row"><span>Auxílio-alimentação</span><strong>R$ 1.192,00</strong></div>
+                  </div>
+
+                  <div class="phone-res-card">
+                    <div class="phone-res-head is-disc">Descontos</div>
+                    <div class="phone-res-row"><span>Previdência (CPSS)</span><strong class="is-disc">− R$ 988,07</strong></div>
+                    <div class="phone-res-row"><span>Imposto de renda (IRRF)</span><strong class="is-disc">− R$ 1.484,67</strong></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Preview Tabs -->
+              <div class="phone-bottomnav" role="tablist" aria-label="Alternar telas da prévia do aplicativo">
+                <button
+                  type="button"
+                  class="phone-tab-btn is-active"
+                  role="tab"
+                  aria-selected="true"
+                  data-preview-tab="simular"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                  <span>Simular</span>
+                </button>
+                <button
+                  type="button"
+                  class="phone-tab-btn"
+                  role="tab"
+                  aria-selected="false"
+                  data-preview-tab="resumo"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 2v20c-5.07-.5-9-4.79-9-10s3.93-9.5 9-10zm2.03 0v8.99H22c-.47-4.74-4.24-8.52-8.97-8.99zm0 11.01V22c4.74-.47 8.5-4.25 8.97-8.99h-8.97z"/></svg>
+                  <span>Resumo</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p class="phone-caption">
+            Prévia da interface Material Design 3 · Exemplo ilustrativo (Classe E, Padrão 6, Mestrado, tabela 04/2026). Toque nas abas acima para alternar entre Simular e Resumo.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PILLARS ==================== -->
+    <section class="pillars-section" aria-label="Pilares do Simulador TAE">
+      <div class="container">
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+            <h2 class="pillar-title">Gratuito de verdade</h2>
+            <p class="pillar-desc">
+              Sem mensalidades, sem recursos bloqueados, sem anúncios e sem compras internas. Feito como utilidade pública para a categoria.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 8.82a15 15 0 0 1 20 0" />
+                <path d="M5 12.86a10 10 0 0 1 14 0" />
+                <path d="M8.5 16.43a5 5 0 0 1 7 0" />
+                <line x1="2" y1="2" x2="22" y2="22" />
+              </svg>
+            </div>
+            <h2 class="pillar-title">100% offline</h2>
+            <p class="pillar-desc">
+              Todas as tabelas salariais e fórmulas ficam empacotadas no aparelho. Simule em qualquer lugar, sem depender de conexão.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+            <h2 class="pillar-title">Privacidade preservada</h2>
+            <p class="pillar-desc">
+              Nenhum dado pessoal é coletado ou transmitido. Sua última simulação fica salva apenas no armazenamento local do dispositivo.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <h2 class="pillar-title">Código aberto</h2>
+            <p class="pillar-desc">
+              Licenciado sob GNU AGPL v3 (<code>AGPL-3.0-or-later</code>). Qualquer pessoa pode inspecionar o código e auditar como o cálculo funciona.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== IMPLEMENTED FEATURES ==================== -->
+    <section id="funcionalidades" class="section" aria-labelledby="func-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Recursos implementados</div>
+          <h2 id="func-heading" class="section-title">
+            Tudo o que compõe a remuneração do PCCTAE, organizado para o celular.
+          </h2>
+          <p class="section-lead">
+            A interface do Simulador TAE agrupa os parâmetros reais do motor salarial de <strong>taes.com.br</strong> em blocos claros, com recálculo instantâneo a cada ajuste.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+              </div>
+              <span class="feature-index">01</span>
+            </div>
+            <h3 class="feature-title">Carreira, vigências e padrão</h3>
+            <p class="feature-desc">
+              Configure rapidamente seu enquadramento na carreira e compare faixas vigentes de 2024 a 2026.
+            </p>
+            <ul class="feature-list">
+              <li>Períodos de 05/2024 até a tabela vigente a partir de 04/2026</li>
+              <li>Classes A a E e padrões 1 a 19 (com suporte a níveis I–IV em períodos anteriores a 2025)</li>
+              <li>Cargos Comum, Médico/Veterinário e Enfermagem (incluindo diferença do piso)</li>
+              <li>Carga horária de 40h, 30h ou 20h e anuênio (0% a 35%)</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+              </div>
+              <span class="feature-index">02</span>
+            </div>
+            <h3 class="feature-title">Qualificação, funções e gratificações</h3>
+            <p class="feature-desc">
+              Inclua titulação e encargos de gestão com regras automáticas de compatibilidade e teto.
+            </p>
+            <ul class="feature-list">
+              <li>Incentivo à Qualificação (IQ) ajustado automaticamente conforme a classe</li>
+              <li>Funções FG (1 a 9), CD (1 a 4), FCE (1 a 17) e CCE (1 a 18)</li>
+              <li>Opção de remuneração de 60% ou 100% substitutivo para CD e CCE</li>
+              <li>Gratificações GSISTE (Central/Setorial), GSISP e GIAPU com abate de teto</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+              </div>
+              <span class="feature-index">03</span>
+            </div>
+            <h3 class="feature-title">Benefícios, adicionais e sazonais</h3>
+            <p class="feature-desc">
+              Simule auxílios mensais, adicionais ocupacionais e parcelas especiais como férias e 13º.
+            </p>
+            <ul class="feature-list">
+              <li>Auxílio-alimentação, transporte (gasto diário e dias) e pré-escolar com cota-parte</li>
+              <li>Saúde suplementar por faixa etária e renda para titular e dependentes</li>
+              <li>Insalubridade (5%, 10% ou 20%), periculosidade (10%) e adicional noturno</li>
+              <li>1/3 de férias, adiantamento salarial (com opção de restituição) e 13º (1ª e 2ª parcelas)</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg>
+              </div>
+              <span class="feature-index">04</span>
+            </div>
+            <h3 class="feature-title">Previdência, Funpresp e IRRF</h3>
+            <p class="feature-desc">
+              Cálculo detalhado das contribuições previdenciárias e do Imposto de Renda retido na fonte.
+            </p>
+            <ul class="feature-list">
+              <li>Regimes RPC e RPPS (com opção de abono de permanência) e CPSS progressiva</li>
+              <li>Funpresp ativo normal (7,5%, 8% ou 8,5%), alternativo e contribuição facultativa</li>
+              <li>IRRF com número de dependentes, desconto simplificado e faixas atualizadas de 2026</li>
+              <li>Desconto sindical (VB ou remuneração) e escolha de incidências na CPSS e no RPC</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>
+              </div>
+              <span class="feature-index">05</span>
+            </div>
+            <h3 class="feature-title">Outros lançamentos e decisões judiciais</h3>
+            <p class="feature-desc">
+              Ajuste a simulação para refletir particularidades reais da sua folha de pagamento.
+            </p>
+            <ul class="feature-list">
+              <li>Outros rendimentos tributáveis (com ou sem CPSS) e isentos, como GECC</li>
+              <li>Outros descontos tributáveis e dedutíveis, por valor fixo ou percentual</li>
+              <li>Decisão judicial em valor fixo ou percentuais (26,05%, 28,86% e 47,94%)</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 2v20c-5.07-.5-9-4.79-9-10s3.93-9.5 9-10zm2.03 0v8.99H22c-.47-4.74-4.24-8.52-8.97-8.99zm0 11.01V22c4.74-.47 8.5-4.25 8.97-8.99h-8.97z"/></svg>
+              </div>
+              <span class="feature-index">06</span>
+            </div>
+            <h3 class="feature-title">Demonstrativo completo e uso prático</h3>
+            <p class="feature-desc">
+              Interface em Material Design 3 feita para consulta rápida no dia a dia do servidor.
+            </p>
+            <ul class="feature-list">
+              <li>Cartão fixo com líquido, bruto e descontos atualizados em tempo real</li>
+              <li>Aba Resumo com barra proporcional, Rendimentos, Descontos e Bases de cálculo</li>
+              <li>Salvamento local automático da última simulação e botão de redefinição</li>
+              <li>Tema claro e tema escuro adaptados automaticamente às configurações do Android</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PCCTAE ==================== -->
+    <section id="pcctae" class="section section-surface" aria-labelledby="pcctae-heading">
+      <div class="container pcctae-grid">
+        <div class="pcctae-prose">
+          <div class="section-kicker">Carreira atendida</div>
+          <h2 id="pcctae-heading" class="section-title">
+            Projetado para a realidade do PCCTAE.
+          </h2>
+          <p>
+            O <strong>PCCTAE</strong> (Plano de Carreira dos Cargos Técnico-Administrativos em Educação), instituído pela <strong>Lei nº 11.091/2005</strong> e atualizado pelas reestruturações recentes da carreira, organiza os cargos técnico-administrativos das Instituições Federais de Ensino vinculadas ao Ministério da Educação — universidades federais, institutos federais, CEFETs e Colégio Pedro II.
+          </p>
+          <p>
+            Sua composição remuneratória reúne vencimento básico distribuído em classes e padrões, Incentivo à Qualificação, funções gratificadas e cargos de direção, auxílios indenizatórios e incidências específicas de previdência e imposto de renda. O Simulador TAE concentra esses parâmetros em um fluxo mobile direto, sem poluição visual.
+          </p>
+          <p>
+            A primeira versão do aplicativo é dedicada <strong>exclusivamente ao PCCTAE</strong>, garantindo foco na precisão dos campos e na clareza do demonstrativo para essa categoria.
+          </p>
+
+          <div class="estimate-note" role="note">
+            <strong>Aviso sobre as estimativas</strong>
+            Os valores apresentados pelo aplicativo são estimativas baseadas integralmente no motor de cálculos e nas tabelas do projeto original de Alan Mól (2013–2026). Eles podem divergir do contracheque oficial (SIAPE / SouGov.br) em razão de alterações legais supervenientes, critérios de arredondamento ou especificidades funcionais individuais.
+          </div>
+        </div>
+
+        <aside class="spec-card" aria-label="Especificações técnicas e de escopo do aplicativo">
+          <h3 class="spec-card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+            <span>Escopo e base técnica</span>
+          </h3>
+
+          <dl class="spec-list">
+            <div class="spec-row">
+              <dt>Público atendido</dt>
+              <dd>Servidores técnico-administrativos em educação (PCCTAE)</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Períodos incluídos</dt>
+              <dd>6 faixas de referência: de 05/2024 até a vigência a partir de 04/2026</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Motor de cálculo</dt>
+              <dd>Motor salarial e tabelas originais de Alan Mól (taes.com.br)</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Plataforma</dt>
+              <dd>Android 8.0 (API 26) ou superior · Empacotamento nativo via Capacitor</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Operação</dt>
+              <dd>100% offline, sem login, sem anúncios e sem rastreamento</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Licença</dt>
+              <dd>GNU AGPL v3 (AGPL-3.0-or-later)</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== RELEASE & OPEN SOURCE ==================== -->
+    <section id="disponibilidade" class="section" aria-labelledby="release-heading">
+      <div class="container">
+        <div class="release-band">
+          <div class="release-grid">
+            <div class="release-icon-wrap">
+              <img
+                class="release-icon"
+                src="/assets/img/icon-512.png"
+                alt="Ícone oficial do Simulador TAE"
+                width="96"
+                height="96"
+                loading="lazy"
+              />
+            </div>
+
+            <div>
+              <div class="release-pill">Em preparação para publicação</div>
+              <h2 id="release-heading" class="release-title">
+                Lançamento em breve na Google Play Store.
+              </h2>
+              <p class="release-desc">
+                O Simulador TAE já está funcional em dispositivo físico e passa pelas etapas finais de preparação para distribuição pública na Google Play. Enquanto a página da loja é publicada, todo o código-fonte do projeto já pode ser consultado abertamente no GitHub.
+              </p>
+              <div class="release-meta">
+                <span>Android 8.0+</span>
+                <span>·</span>
+                <span>Gratuito e sem anúncios</span>
+                <span>·</span>
+                <span>Licença AGPL-3.0-or-later</span>
+              </div>
+            </div>
+
+            <div class="release-actions">
+              <div class="play-status-box" role="status">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3.609 1.814L13.792 12 3.61 22.186a1.47 1.47 0 0 1-.61-1.186V3c0-.487.243-.922.609-1.186zm11.24 11.241l2.742 2.742-11.227 6.388 8.485-9.13zm3.679-3.679l2.487 1.415c.78.444.78 1.574 0 2.018l-2.487 1.415-2.99-2.924 2.99-2.924zM6.364 1.815l11.227 6.388-2.742 2.742-8.485-9.13z"/>
+                </svg>
+                <div>
+                  <span class="play-status-small">Google Play</span>
+                  <span class="play-status-main">Disponível em breve</span>
+                </div>
+              </div>
+
+              <a
+                class="btn btn-accent"
+                href="https://github.com/atsireopac/simulador-salario-federal"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+                <span>Acessar repositório</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TRANSPARENCY, CREDITS & SUPPORT ==================== -->
+    <section id="transparencia" class="section section-surface" aria-labelledby="credits-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Transparência e autoria</div>
+          <h2 id="credits-heading" class="section-title">
+            Projeto independente, aberto e com créditos claros.
+          </h2>
+          <p class="section-lead">
+            O Simulador TAE respeita integralmente a autoria e a licença livre do projeto original, mantendo total independência institucional.
+          </p>
+        </div>
+
+        <div class="independence-banner" role="note" aria-label="Aviso de independência institucional">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+          </svg>
+          <div>
+            <h3>Aplicativo independente e não governamental</h3>
+            <p>
+              O Simulador TAE <strong>não é um aplicativo oficial</strong> e não possui vínculo com o Governo Federal, o Ministério da Gestão e da Inovação em Serviços Públicos (MGI), o Ministério da Educação (MEC), a Universidade de Brasília (UnB), entidades sindicais ou o mantenedor do site original. Para consulta oficial de contracheques e atos funcionais, utilize os canais oficiais do governo (como o SouGov.br).
+            </p>
+          </div>
+        </div>
+
+        <div class="credits-grid">
+          <article class="credit-card">
+            <span class="credit-role">Desenvolvimento do aplicativo Android</span>
+            <h3 class="credit-name">Erik Barbosa da Costa</h3>
+            <p class="credit-desc">
+              Responsável pela adaptação mobile em Material Design 3, empacotamento Android offline via Capacitor, identidade visual, documentação e manutenção do aplicativo Simulador TAE.
+            </p>
+            <div class="credit-links">
+              <a
+                href="https://github.com/atsireopac/simulador-salario-federal"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Código-fonte do aplicativo (GitHub)
+              </a>
+            </div>
+          </article>
+
+          <article class="credit-card">
+            <span class="credit-role">Autor do projeto original e motor salarial</span>
+            <h3 class="credit-name">Alan Mól</h3>
+            <p class="credit-desc">
+              Criador da calculadora web original de referência para a comunidade dos TAEs, responsável pelo motor de cálculo e pelas tabelas salariais (2013–2026) utilizadas integralmente sob licença GNU AGPL v3.
+            </p>
+            <div class="credit-links">
+              <a href="https://taes.com.br/" target="_blank" rel="noopener noreferrer">
+                Site original (taes.com.br)
+              </a>
+              <a href="https://github.com/molx/taes" target="_blank" rel="noopener noreferrer">
+                Repositório original (GitHub)
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div id="suporte" class="support-grid">
+          <article class="support-card">
+            <div class="support-card-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              <h3>Canal de suporte</h3>
+            </div>
+            <p>
+              Encontrou algum problema na interface, quer relatar um erro de exibição ou enviar sugestões para o aplicativo Android? Entre em contato pelo e-mail oficial <a href="mailto:contato@menosquente.com">contato@menosquente.com</a> ou utilize as Issues do repositório no GitHub como canal técnico complementar.
+            </p>
+            <div class="support-actions">
+              <a class="btn btn-primary" href="mailto:contato@menosquente.com">
+                Enviar e-mail de suporte
+              </a>
+              <a
+                class="btn btn-outline"
+                href="https://github.com/atsireopac/simulador-salario-federal/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Abrir relato no GitHub
+              </a>
+            </div>
+          </article>
+
+          <article class="support-card">
+            <div class="support-card-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <h3>Política de privacidade</h3>
+            </div>
+            <p>
+              Consulte a auditoria transparente sobre o tratamento de dados no aplicativo Android e neste site institucional: armazenamento local, permissões do sistema, ausência de rastreadores e como apagar suas simulações.
+            </p>
+            <div class="support-actions">
+              <a class="btn btn-outline" href="/privacidade">
+                Ler Política de Privacidade
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">
+            <img
+              src="/assets/img/icon-192.png"
+              alt="Ícone do Simulador TAE"
+              width="40"
+              height="40"
+              loading="lazy"
+            />
+            <div>
+              <div class="footer-brand-name">Simulador TAE</div>
+              <div class="footer-brand-sub">Simulação salarial para servidores do PCCTAE</div>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Aplicativo Android independente, gratuito, offline e de código aberto. Não possui vínculo com o Governo Federal ou instituições oficiais.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navegação</h3>
+          <ul class="footer-links">
+            <li><a href="#funcionalidades">Funcionalidades</a></li>
+            <li><a href="#pcctae">Sobre o PCCTAE</a></li>
+            <li><a href="#disponibilidade">Disponibilidade</a></li>
+            <li><a href="#transparencia">Créditos e independência</a></li>
+            <li><a href="/privacidade">Política de Privacidade</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Projeto e referências</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="https://github.com/atsireopac/simulador-salario-federal" target="_blank" rel="noopener noreferrer">
+                Repositório do aplicativo
+              </a>
+            </li>
+            <li>
+              <a href="mailto:contato@menosquente.com">
+                Suporte — contato@menosquente.com
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/atsireopac/simulador-salario-federal/issues" target="_blank" rel="noopener noreferrer">
+                Suporte técnico (Issues)
+              </a>
+            </li>
+            <li>
+              <a href="https://taes.com.br/" target="_blank" rel="noopener noreferrer">
+                Projeto original — taes.com.br
+              </a>
+            </li>
+            <li>
+              <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer">
+                Licença GNU AGPL v3
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>
+          Simulador TAE · Desenvolvido por Erik Barbosa da Costa · Motor original de Alan Mól · Licença AGPL-3.0-or-later
+        </span>
+        <span class="menosquente-ref">
+          Publicado em <a href="https://menosquente.com/" target="_blank" rel="noopener noreferrer">Menosquente</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
